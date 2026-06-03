@@ -26,8 +26,16 @@ In audit mode:
    - Deprecated feature flags, env vars, API routes, jobs, migrations, cron entries, workflow definitions, and temporary rollouts.
    - Code smells with measurable removal value: needless abstractions, old adapters, broad catch-all handlers, expensive polling, duplicated logic, abandoned tooling, and unreachable branches.
 5. Check assumptions with runtime evidence when possible. Use logs, metrics, traces, traffic, usage tables, CI history, package graphs, or project-specific debugging tools. Treat "not found by grep" as a hypothesis, not proof.
-6. Stop once you have five strong candidates, unless the codebase is small enough to finish the pass quickly. If you already have a task list from an earlier run, start there and revalidate before adding new candidates.
-7. Rank candidates by default preference: lowest removal risk, highest compute or operational gain, then highest line-count reduction.
+6. For each promising candidate, gather provenance before ranking it:
+   - Who added it and who last materially changed it, if those differ.
+   - When it was added and when it was last materially changed.
+   - Commit hash and commit subject for each meaningful commit.
+   - PR number/title/description summary or review context when available.
+   - Any stated reason from the commit message, PR text, code comment, migration note, or docs.
+   If provenance cannot be established quickly, say that explicitly; do not omit the field.
+7. Before calling anything junk, test the strongest alternate explanations. For example, an "example package" might be a scaffold template, a fixture, a teaching sample, a package-boundary test, or a generated-code sentinel. Check docs, generators, package manifests, tests, scripts, and dynamic/string references before recommending deletion.
+8. Stop once you have five strong candidates, unless the codebase is small enough to finish the pass quickly. If you already have a task list from an earlier run, start there and revalidate before adding new candidates.
+9. Rank candidates by default preference: lowest removal risk, highest compute or operational gain, then highest line-count reduction.
 
 In implementation mode:
 
@@ -55,11 +63,15 @@ When evidence conflicts, report the conflict and keep the candidate out of the t
 For audit mode, report the top five candidates with:
 
 - Candidate name and location.
-- Why it is likely debt.
+- Plain-English explanation of what the code is and why someone should care. Assume the reader has not touched that subsystem.
+- Origin story: who added it, who last materially changed it, when, commit hashes/subjects, PR numbers/titles/description summaries if available, and the best available stated justification.
+- The issue, stated directly in one or two sentences. Make it unmissable what is wrong.
 - Evidence gathered and evidence still missing.
+- Alternate-use check: explain whether it might be a template, fixture, public compatibility layer, generated artifact, replay/migration shim, customer contract, or deployment hook. State what you checked and what remains unknown.
 - Risk level and blast radius.
 - Expected benefit: compute/ops gain, line-count reduction, complexity reduction, or test/runtime simplification.
 - Recommended first patch.
+- Verdict: `delete now`, `stage first`, `needs runtime proof`, or `do not delete yet`.
 
 For implementation mode, report:
 

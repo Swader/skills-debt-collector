@@ -6,6 +6,8 @@ It looks for dead code, stale tests, deprecated routes, old jobs, abandoned feat
 
 The skill is intentionally skeptical. Static search is a lead, not proof. When a project has debugging, logs, metrics, or production-ops skills available, it uses them to check assumptions before recommending a removal. If the user asks to act on findings, it switches into implementation mode and works through the candidates one targeted patch at a time.
 
+Findings are meant to be readable by someone who has not lived in the subsystem. Each one explains what the code does, why it is debt, who added or last changed it, when that happened, which commit or PR carried it, and what justification was found. It also checks the obvious ways a "dead" thing might still be intentional, such as example packages used as templates, replay shims, compatibility layers, fixtures, generated files, or deploy-only hooks.
+
 ## Install
 
 Clone this repository into your Codex skills directory:
