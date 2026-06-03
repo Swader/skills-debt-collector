@@ -49,7 +49,7 @@ In final reports, list missing helper skills with canonical URLs only when the s
 - `audit-code`: `https://github.com/Swader/agent-skills-audit`
 - `be-thorough`: `https://github.com/Swader/skill-be-thorough`
 - `clauditor`: `https://github.com/Swader/clauditor`
-- `thermo-nuclear-code-quality-review`: use the local Codex skill when installed. If it is missing and no canonical source is documented, report that no canonical public source was found instead of linking a similarly named repository.
+- `thermo-nuclear-code-quality-review`: `https://github.com/cursor/plugins/blob/main/cursor-team-kit/skills/thermo-nuclear-code-quality-review/SKILL.md`
 
 For project-specific debugging skills, do not use generic search links. Link to the project's own skill, runbook, or docs if one is known; otherwise report the missing capability without a URL.
 

@@ -37,7 +37,7 @@ The skill is stronger when these are installed:
 - [`audit-code`](https://github.com/Swader/agent-skills-audit)
 - [`be-thorough`](https://github.com/Swader/skill-be-thorough)
 - [`clauditor`](https://github.com/Swader/clauditor)
-- `thermo-nuclear-code-quality-review`
+- [`thermo-nuclear-code-quality-review`](https://github.com/cursor/plugins/blob/main/cursor-team-kit/skills/thermo-nuclear-code-quality-review/SKILL.md)
 - A project-specific debugging or production-ops skill for logs, metrics, traces, and runtime checks
 
 Final reports name which helper skills were available and which were missing. They include links when a canonical source is known.
