@@ -34,10 +34,10 @@ Apply the debt findings, but keep each patch small and well tested.
 
 The skill is stronger when these are installed:
 
-- `audit-code`
-- `be-thorough`
-- `clauditor`
-- `thermo-nuclear-code-quality-review`
-- A project-specific debugging or production-ops skill for logs, metrics, traces, and runtime checks
+- [`audit-code`](https://github.com/Swader/agent-skills-audit)
+- [`be-thorough`](https://github.com/Swader/skill-be-thorough)
+- [`clauditor`](https://github.com/Swader/clauditor)
+- [`thermo-nuclear-code-quality-review`](https://github.com/Oreo992/thermo-nuclear-code-quality-review)
+- A [project-specific debugging or production-ops skill](https://github.com/search?q=project+debugging+codex+skill&type=repositories) for logs, metrics, traces, and runtime checks
 
 Final reports name which helper skills were available and which were missing, with links, so users can improve the next run.
