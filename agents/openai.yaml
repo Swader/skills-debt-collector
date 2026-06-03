@@ -1,0 +1,4 @@
+interface:
+  display_name: "Debt Collector"
+  short_description: "Find and safely remove technical debt."
+  default_prompt: "Use $debt-collector to audit this codebase and propose the top 5 removal candidates."
