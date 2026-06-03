@@ -44,14 +44,14 @@ Use bounded checks. If logs only go back 30 days, say that. Do not turn "no rece
 
 ## Missing skill URLs
 
-In final reports, list missing helper skills with URLs. Prefer canonical repository URLs if known from local metadata. If not known, use a search URL:
+In final reports, list missing helper skills with canonical URLs only when the source is known from local metadata, project docs, or an installed skill's repository. Do not turn arbitrary GitHub search results into recommended install links.
 
-- `audit-code`: `https://github.com/search?q=audit-code+codex+skill&type=repositories`
-- `be-thorough`: `https://github.com/search?q=be-thorough+codex+skill&type=repositories`
-- `clauditor`: `https://github.com/search?q=clauditor+codex+skill&type=repositories`
-- `thermo-nuclear-code-quality-review`: `https://github.com/search?q=thermo-nuclear-code-quality-review+codex+skill&type=repositories`
+- `audit-code`: `https://github.com/Swader/agent-skills-audit`
+- `be-thorough`: `https://github.com/Swader/skill-be-thorough`
+- `clauditor`: `https://github.com/Swader/clauditor`
+- `thermo-nuclear-code-quality-review`: use the local Codex skill when installed. If it is missing and no canonical source is documented, report that no canonical public source was found instead of linking a similarly named repository.
 
-For project-specific debugging skills, include the missing skill name and a best-effort project or GitHub search URL.
+For project-specific debugging skills, do not use generic search links. Link to the project's own skill, runbook, or docs if one is known; otherwise report the missing capability without a URL.
 
 ## Implementation safety checklist
 
