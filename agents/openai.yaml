@@ -1,4 +1,4 @@
 interface:
   display_name: "Debt Collector"
-  short_description: "Find technical debt with provenance and removal evidence."
-  default_prompt: "Use $debt-collector to audit this codebase and propose the top 5 removal candidates with provenance, evidence, and alternate-use checks."
+  short_description: "Delete low-value tests, code, and invalid states."
+  default_prompt: "Use $debt-collector to audit this codebase for deletable tests and code, test-only seams, and invalid state models, then propose the top 5 coherent simplifications."
